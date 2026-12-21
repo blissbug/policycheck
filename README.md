@@ -124,9 +124,7 @@ reranked run disagreed with one potentially ambiguous gold label. Successful
 cached responses were reused in this evaluation.
 
 **Stability:** hybrid + rerank had **0/6 claims with label flips** across
-three judgments each, with no incomplete claims. The first judgment may be
-cached; the remaining two were uncached. Incomplete claims are excluded from
-flip rates.
+three judgments each, with no incomplete claims.
 
 ## How it works
 
@@ -145,10 +143,6 @@ retrieval uses `BAAI/bge-small-en-v1.5`; reranking uses
 `cross-encoder/ms-marco-MiniLM-L-6-v2`. SQLite stores documents, the search
 index, embeddings, cached model responses and call accounting. Configuration
 is in `config/default.yaml`.
-
-This is a demonstration, not a substitute for policy review. Claims or
-evidence can be missed, verdicts can be wrong, and the small evaluation set
-does not establish production reliability.
 
 ## Tests
 
