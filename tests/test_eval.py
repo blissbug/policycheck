@@ -8,9 +8,10 @@ from policycheck.evaluate import (
     false_supported,
     load_gold,
     match_claims,
+    summarize_stability,
 )
 from policycheck.ingest import decode_bytes
-from policycheck.schema import Claim
+from policycheck.schema import Claim, VerdictResult
 from policycheck.textnorm import anchor_quote
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +48,24 @@ def test_classification_metrics_and_false_supported():
     assert abs(fs["rate_among_non_supported"] - 1 / 3) < 1e-3
     # macro-F1 averages only labels present in gold or pred
     assert 0.0 <= m["macro_f1"] <= 1.0
+
+
+def test_stability_excludes_failed_calls_from_flip_rate():
+    def result(label, unparsed=False):
+        return VerdictResult(claim_id="x", claim_text="claim", answer_span=(0, 5),
+                             label=label, unparsed=unparsed)
+
+    report = summarize_stability("hybrid", 3, [
+        ("a", "claim", [result("supported"), result("needs_review", True), result("supported")]),
+        ("b", "claim", [result("supported"), result("contradicted"), result("supported")]),
+    ])
+    assert report["attempted"] == 2 and report["incomplete_count"] == 1
+    assert report["n"] == 1 and report["flip_count"] == 1 and report["flip_rate"] == 1.0
+    assert report["incomplete"][0]["labels"] == ["supported", None, "supported"]
+    only_failed = summarize_stability("hybrid", 2, [
+        ("a", "claim", [result("supported"), result("needs_review", True)])
+    ])
+    assert only_failed["n"] == 0 and only_failed["flip_rate"] is None
 
 
 def test_gold_set_is_loadable_and_evidence_quotes_anchor():

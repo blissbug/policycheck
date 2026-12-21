@@ -164,6 +164,27 @@ def false_supported(gold: list[str], pred: list[str]) -> dict[str, Any]:
     }
 
 
+def summarize_stability(config: str, repeats: int,
+                        outcomes: list[tuple[str, str, list[VerdictResult]]]) -> dict[str, Any]:
+    """Count flips only for claims with a valid result on every run."""
+    flips: list[dict[str, Any]] = []
+    incomplete: list[dict[str, Any]] = []
+    for case_id, claim, results in outcomes:
+        labels = [None if result.unparsed else result.label for result in results]
+        item = {"case_id": case_id, "claim": claim[:120], "labels": labels}
+        if len(results) != repeats or None in labels:
+            incomplete.append(item)
+        elif len(set(labels)) > 1:
+            flips.append(item)
+    complete = len(outcomes) - len(incomplete)
+    return {
+        "config": config, "repeats": repeats, "n": complete,
+        "attempted": len(outcomes), "incomplete_count": len(incomplete),
+        "flip_count": len(flips), "flip_rate": round(len(flips) / complete, 4) if complete else None,
+        "flips": flips, "incomplete": incomplete,
+    }
+
+
 def evidence_recall(candidates: list[str], chunk_blocks: dict[str, set[str]],
                     required_blocks: list[str], k: int) -> float | None:
     if not required_blocks:
@@ -400,25 +421,16 @@ def run_evaluation(
         focus = "hybrid+rerank" if "hybrid+rerank" in configs else (configs[0] if configs else None)
         focus_tasks = [t for t in tasks if t.config == focus][:stability_subset]
         if focus_tasks:
-            first = {id(t): results[(t.config, t.case_index, t.gold_index)].label for t in focus_tasks}
-            flips: list[dict[str, Any]] = []
-            label_sets: dict[int, list[str]] = {id(t): [first[id(t)]] for t in focus_tasks}
+            result_sets = {id(t): [results[(t.config, t.case_index, t.gold_index)]] for t in focus_tasks}
             for rep in range(stability - 1):
                 fresh_router = LLMRouter(cfg, store, use_cache=False)
                 with ThreadPoolExecutor(max_workers=max(1, concurrency)) as ex:
                     futs = {ex.submit(_judge_uncached, fresh_router, t, infos): t for t in focus_tasks}
                     for fut, t in futs.items():
-                        label_sets[id(t)].append(fut.result().label)
-            for t in focus_tasks:
-                labs = label_sets[id(t)]
-                if len(set(labs)) > 1:
-                    flips.append({"case_id": infos[t.case_index].case.case_id, "claim": t.claim_text[:120],
-                                  "labels": labs})
-            stability_report = {
-                "config": focus, "repeats": stability, "n": len(focus_tasks),
-                "flip_count": len(flips), "flip_rate": round(len(flips) / len(focus_tasks), 4),
-                "flips": flips,
-            }
+                        result_sets[id(t)].append(fut.result())
+            stability_report = summarize_stability(focus, stability, [
+                (infos[t.case_index].case.case_id, t.claim_text, result_sets[id(t)]) for t in focus_tasks
+            ])
 
     elapsed = round(time.perf_counter() - t0, 1)
     report: dict[str, Any] = {
@@ -483,7 +495,9 @@ def render_markdown(r: dict[str, Any]) -> str:
         s = r["stability"]
         L.append(f"## Stability ({s['config']}, {s['n']} claims, {s['repeats']} runs)")
         L.append("")
-        L.append(f"- label flips: {s['flip_count']} / {s['n']} (rate {s['flip_rate']:.2f})")
+        rate = "n/a" if s["flip_rate"] is None else f"{s['flip_rate']:.2f}"
+        L.append(f"- label flips: {s['flip_count']} / {s['n']} complete claims (rate {rate}); "
+                 f"incomplete: {s['incomplete_count']} / {s['attempted']}")
         for f in s["flips"]:
             L.append(f"  - `{f['case_id']}`: {f['labels']} — {f['claim']}")
         L.append("")
@@ -558,7 +572,8 @@ def render_plain(r: dict[str, Any]) -> str:
     if r.get("stability"):
         s = r["stability"]
         lines.append("")
-        lines.append(f"stability ({s['config']}): {s['flip_count']}/{s['n']} flips over {s['repeats']} runs")
+        lines.append(f"stability ({s['config']}): {s['flip_count']}/{s['n']} flips among complete claims "
+                     f"over {s['repeats']} runs; {s['incomplete_count']}/{s['attempted']} incomplete")
     lines.append("")
     lines.append(f"elapsed: {r['elapsed_s']}s")
     return "\n".join(lines)

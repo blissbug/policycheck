@@ -138,6 +138,12 @@ proof of general performance. The run reused cached successful responses;
 reported per-run cost excludes previous cached calls. Evaluation incurs API
 costs and failed calls should not be interpreted as policy judgments.
 
+The stability run was inconclusive: all six selected claims had at least one
+failed repeat after the API project exceeded its monthly spending cap. The old
+report counted these failures as verdict flips; they are not evidence of model
+instability. The evaluator now excludes incomplete claims from flip rates.
+Increase the project spending cap and rerun to measure stability.
+
 ## How it works
 
 1. Parse and index the document, retaining exact text spans and extracting
