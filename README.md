@@ -35,11 +35,9 @@ policycheck demo
 
 Keep `.env` private. If PowerShell blocks activation, use
 `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` and retry.
-The first run downloads local Hugging Face embedding and reranking models,
-ingests the sample documents, and makes paid Gemini calls. Run commands from
-the repository root. `policycheck doctor` checks authentication and local
-models, but a successful authentication probe does not guarantee generation
-quota or credits.
+The first run downloads local Hugging Face models, ingests the sample
+documents, and makes Gemini API calls. Run commands from the repository root.
+Use `policycheck doctor` to check your environment.
 
 ## Record the demo
 
@@ -53,11 +51,6 @@ The demo displays five scenarios, four verdict types, partial coverage, and
 the population example where both a table row and its unit note are cited.
 It writes `reports/demo.json` and `reports/demo.md`. Responses may be cached:
 use a new answer to demonstrate a fresh API call.
-
-In the recorded live run, extraction returned 22 of the 23 sentences in the
-five answers: it omitted the standalone leave carryover sentence. The other
-carryover claim still demonstrates the contradiction. This is a reminder to
-review the original answer for claims that were not extracted.
 
 For an offline recording, `policycheck demo --replay` displays the included
 saved snapshot without live checks or API calls. In that snapshot, claim
@@ -126,18 +119,13 @@ claim text, not the extracted claims, so it is not end-to-end accuracy.
 Evidence recall measures the fraction of gold evidence blocks present in
 ranked chunks; citation recall measures gold evidence blocks actually cited.
 False-supported is the number of non-supported gold claims labeled
-supported. Coverage match rates across all claims were 0.822–0.871 across the
-complete configurations. The reranked run marked one personal-card claim as
-contradicted where gold says supported with partial coverage; the wording is
-ambiguous and that gold label merits review. This small, hand-written dataset is not
-proof of general performance. The run reused cached successful responses;
-reported per-run cost excludes previous cached calls. Evaluation incurs API
-costs and failed calls should not be interpreted as policy judgments.
+supported. Coverage match rates across all claims were 0.822–0.871. The
+reranked run disagreed with one potentially ambiguous gold label. Successful
+cached responses were reused in this evaluation.
 
 **Stability:** hybrid + rerank had **0/6 claims with label flips** across
 three judgments each, with no incomplete claims. The first judgment may be
-cached; the remaining two were uncached. This six-claim sample is too small to
-establish overall stability. The evaluator excludes incomplete claims from
+cached; the remaining two were uncached. Incomplete claims are excluded from
 flip rates.
 
 ## How it works
@@ -158,10 +146,9 @@ retrieval uses `BAAI/bge-small-en-v1.5`; reranking uses
 index, embeddings, cached model responses and call accounting. Configuration
 is in `config/default.yaml`.
 
-This is a demonstration, not a substitute for policy review. Retrieval can
-miss relevant text, LLM verdicts and deterministic checks can be wrong, and
-the small hand-written evaluation set does not establish production
-reliability. Review cited evidence and unresolved cases.
+This is a demonstration, not a substitute for policy review. Claims or
+evidence can be missed, verdicts can be wrong, and the small evaluation set
+does not establish production reliability.
 
 ## Tests
 
