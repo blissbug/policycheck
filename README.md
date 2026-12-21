@@ -121,28 +121,24 @@ claim text, not the extracted claims, so it is not end-to-end accuracy.
 | Hybrid | 0.969 | 0.969 | 0.969 | 0.995 | 1.000 | 1.000 | 0/39 | 0 |
 | Hybrid + rerank | 0.944 | 0.964 | 1.000 | 0.995 | 0.990 | 0.994 | 0/39 | 0 |
 | Oracle evidence | — | — | — | 0.995 | 1.000 | 1.000 | 0/39 | 0 |
-| Full-document context | — | — | — | 0.949 | 0.950* | 0.849* | 0/39* | **5** |
-
-\* Full-context calls hit HTTP 429 spending-cap limits. Failed calls are
-reported as `needs_review` and counted in these metrics; this row is **not a
-valid model-quality comparison**. Its false-supported count is also incomplete
-because failed calls could not produce a supported verdict.
+| Full-document context | — | — | — | 0.995 | 1.000 | 1.000 | 0/39 | 0 |
 
 Evidence recall measures the fraction of gold evidence blocks present in
 ranked chunks; citation recall measures gold evidence blocks actually cited.
 False-supported is the number of non-supported gold claims labeled
 supported. Coverage match rates across all claims were 0.822–0.871 across the
-complete configurations. The reranked run incorrectly marked one supported
-personal-card claim as contradicted. This small, hand-written dataset is not
+complete configurations. The reranked run marked one personal-card claim as
+contradicted where gold says supported with partial coverage; the wording is
+ambiguous and that gold label merits review. This small, hand-written dataset is not
 proof of general performance. The run reused cached successful responses;
 reported per-run cost excludes previous cached calls. Evaluation incurs API
 costs and failed calls should not be interpreted as policy judgments.
 
-The stability run was inconclusive: all six selected claims had at least one
-failed repeat after the API project exceeded its monthly spending cap. The old
-report counted these failures as verdict flips; they are not evidence of model
-instability. The evaluator now excludes incomplete claims from flip rates.
-Increase the project spending cap and rerun to measure stability.
+**Stability:** hybrid + rerank had **0/6 claims with label flips** across
+three judgments each, with no incomplete claims. The first judgment may be
+cached; the remaining two were uncached. This six-claim sample is too small to
+establish overall stability. The evaluator excludes incomplete claims from
+flip rates.
 
 ## How it works
 
