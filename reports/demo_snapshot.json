@@ -1,0 +1,1423 @@
+{
+  "generated_at": "2026-12-20T20:21:03.005697+00:00",
+  "mode": "hybrid+rerank",
+  "model": "gemini-3.8-flash",
+  "scenarios": [
+    {
+      "index": 1,
+      "slug": "population",
+      "title": "Population notes — unit scale, contradiction and erratum",
+      "focus": "multi-hop citation (table row + document-wide unit note), numeric contradiction, needs_review from an unresolved erratum",
+      "doc_id": "population_notes",
+      "doc_title": "Regional Population Notes",
+      "doc_path": "data/docs/population_notes.md",
+      "answer_file": "data/answers/population_demo.txt",
+      "answer": "The North region has a population of 3 million. The North region has a population of 300,000. The South region has a population of 12.5 million. The East region has a population of 7.2 million.",
+      "claims": [
+        {
+          "claim_id": "a-ebbc48ce4a-k00",
+          "claim": "The North region has a population of 3 million.",
+          "answer_span": [
+            0,
+            47
+          ],
+          "verdict": "supported",
+          "coverage": "complete",
+          "reason": "Table 1 lists the North region's population as 3, and document-wide metadata confirms that all population figures are in millions.",
+          "evidence": [
+            {
+              "block_id": "population_notes-b004",
+              "char_start": 138,
+              "char_end": 151,
+              "quote": "| North | 3 |",
+              "section": "Regional Population Notes > Table 1: Population by region",
+              "kind": "table_row",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "population_notes-b001",
+              "char_start": 29,
+              "char_end": 68,
+              "quote": "All population figures are in millions.",
+              "section": "Regional Population Notes",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 3 million == [9] 3"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "3 million=3000000 [count]"
+            ],
+            "evidence_quantities": [
+              "[9] 3=3000000 [count] (scaled by population_notes-m000)"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-ebbc48ce4a-k01",
+          "claim": "The North region has a population of 300,000.",
+          "answer_span": [
+            48,
+            93
+          ],
+          "verdict": "contradicted",
+          "coverage": "complete",
+          "reason": "Table 1 lists the North region's population as 3, and document metadata specifies that all population figures are in millions, equating to 3 million rather than 300,000.",
+          "evidence": [
+            {
+              "block_id": "population_notes-b004",
+              "char_start": 138,
+              "char_end": 151,
+              "quote": "| North | 3 |",
+              "section": "Regional Population Notes > Table 1: Population by region",
+              "kind": "table_row",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "population_notes-b001",
+              "char_start": 29,
+              "char_end": 68,
+              "quote": "All population figures are in millions.",
+              "section": "Regional Population Notes",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "contradicted",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "mismatch",
+            "numeric_details": [
+              "MISMATCH: claim 300,000=300000 (count) not found in evidence [[14] 3=3000000]"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "300,000=300000 [count]"
+            ],
+            "evidence_quantities": [
+              "[14] 3=3000000 [count] (scaled by population_notes-m000)"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-ebbc48ce4a-k02",
+          "claim": "The South region has a population of 12.5 million.",
+          "answer_span": [
+            94,
+            144
+          ],
+          "verdict": "supported",
+          "coverage": "complete",
+          "reason": "Table 1 lists the South region population as 12.5, and the document specifies that all population figures are in millions, directly supporting 12.5 million.",
+          "evidence": [
+            {
+              "block_id": "population_notes-b003",
+              "char_start": 104,
+              "char_end": 127,
+              "quote": "| Region | Population |",
+              "section": "Regional Population Notes > Table 1: Population by region",
+              "kind": "table_row",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "population_notes-b005",
+              "char_start": 152,
+              "char_end": 168,
+              "quote": "| South | 12.5 |",
+              "section": "Regional Population Notes > Table 1: Population by region",
+              "kind": "table_row",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "population_notes-b001",
+              "char_start": 29,
+              "char_end": 68,
+              "quote": "All population figures are in millions.",
+              "section": "Regional Population Notes",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 12.5 million == [6] 12.5"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "12.5 million=12500000 [count]"
+            ],
+            "evidence_quantities": [
+              "[6] 12.5=12500000 [count] (scaled by population_notes-m000)"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-ebbc48ce4a-k03",
+          "claim": "The East region has a population of 7.2 million.",
+          "answer_span": [
+            145,
+            193
+          ],
+          "verdict": "needs_review",
+          "coverage": "complete",
+          "reason": "According to [2], an erratum states the East region population may be either 7 million or 7.2 million pending a boundary review, and the figure remains unconfirmed. While [7] and [18] originally listed 7 million, the matter is explicitly unsettled.",
+          "evidence": [
+            {
+              "block_id": "population_notes-b045",
+              "char_start": 1620,
+              "char_end": 1803,
+              "quote": "An erratum published on 2025-11-01 notes that the East region population may be either 7 million or 7.2 million pending a boundary review; the corrected figure has not been confirmed.",
+              "section": "Regional Population Notes > Erratum",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "population_notes-b006",
+              "char_start": 169,
+              "char_end": 181,
+              "quote": "| East | 7 |",
+              "section": "Regional Population Notes > Table 1: Population by region",
+              "kind": "table_row",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "population_notes-b001",
+              "char_start": 29,
+              "char_end": 68,
+              "quote": "All population figures are in millions.",
+              "section": "Regional Population Notes",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "needs_review",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 7.2 million == [2] 7.2 million"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "7.2 million=7200000 [count]"
+            ],
+            "evidence_quantities": [
+              "[2] 7 million=7000000 [count]",
+              "[2] 7.2 million=7200000 [count]",
+              "[7] 7=7000000 [count] (scaled by population_notes-m000)"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        }
+      ],
+      "skipped": [],
+      "claim_extraction": {
+        "batches": 1,
+        "returned": 0,
+        "dropped": 0,
+        "fallback": true,
+        "tokens_in": 0,
+        "tokens_out": 0
+      }
+    },
+    {
+      "index": 2,
+      "slug": "returns",
+      "title": "Returns policy — specific rules, partial coverage, exceptions",
+      "focus": "general rule with omitted receipt condition (partial), category table overrides the general window, international window, loyalty waiver, unsupported loyalty benefit (insufficient)",
+      "doc_id": "returns_policy",
+      "doc_title": "Returns Policy",
+      "doc_path": "data/docs/returns_policy.md",
+      "answer_file": "data/answers/returns_demo.txt",
+      "answer": "Customers may return most items within 30 days of delivery. Electronics can be returned within 30 days of delivery. International orders can be returned within 45 days of delivery. Loyalty members pay a 15% restocking fee on opened electronics. Returns are free for loyalty members.",
+      "claims": [
+        {
+          "claim_id": "a-c339304dd1-k00",
+          "claim": "Customers may return most items within 30 days of delivery.",
+          "answer_span": [
+            0,
+            59
+          ],
+          "verdict": "supported",
+          "coverage": "partial",
+          "reason": "Span [2] explicitly states that customers may return most items within 30 days of delivery, though span [3] notes that a receipt or order confirmation is required for every return.",
+          "evidence": [
+            {
+              "block_id": "returns_policy-b005",
+              "char_start": 160,
+              "char_end": 219,
+              "quote": "Customers may return most items within 30 days of delivery.",
+              "section": "Returns Policy > 2. Return window",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "returns_policy-b006",
+              "char_start": 221,
+              "char_end": 282,
+              "quote": "A receipt or order confirmation is required for every return.",
+              "section": "Returns Policy > 2. Return window",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [
+            "A receipt or order confirmation is required for every return."
+          ],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 30 days == [2] 30 days"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "30 days=30 [duration_days]"
+            ],
+            "evidence_quantities": [
+              "[2] 30 days=30 [duration_days]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-c339304dd1-k01",
+          "claim": "Electronics can be returned within 30 days of delivery.",
+          "answer_span": [
+            60,
+            115
+          ],
+          "verdict": "contradicted",
+          "coverage": "complete",
+          "reason": "According to the category-specific return window rules in span [9], the return window for Electronics is 15 days, which contradicts the claim that they can be returned within 30 days.",
+          "evidence": [
+            {
+              "block_id": "returns_policy-b013",
+              "char_start": 581,
+              "char_end": 609,
+              "quote": "| Category | Return window |",
+              "section": "Returns Policy > 5. Return windows by category",
+              "kind": "table_row",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "returns_policy-b015",
+              "char_start": 642,
+              "char_end": 667,
+              "quote": "| Electronics | 15 days |",
+              "section": "Returns Policy > 5. Return windows by category",
+              "kind": "table_row",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "contradicted",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "mismatch",
+            "numeric_details": [
+              "MISMATCH: claim 30 days=30 (duration_days) not found in evidence [[9] 15 days=15]"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "30 days=30 [duration_days]"
+            ],
+            "evidence_quantities": [
+              "[9] 15 days=15 [duration_days]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-c339304dd1-k02",
+          "claim": "International orders can be returned within 45 days of delivery.",
+          "answer_span": [
+            116,
+            180
+          ],
+          "verdict": "supported",
+          "coverage": "partial",
+          "reason": "Span [2] explicitly states that orders shipped outside the country (international orders) may be returned within 45 days of delivery.",
+          "evidence": [
+            {
+              "block_id": "returns_policy-b026",
+              "char_start": 1189,
+              "char_end": 1384,
+              "quote": "Orders shipped outside the country may be returned within 45 days of delivery. Return shipping for international orders is paid by the customer, except when the item arrived damaged or incorrect.",
+              "section": "Returns Policy > 9. International orders",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [
+            "A receipt or order confirmation is required for every return.",
+            "Return shipping for international orders is paid by the customer, except when the item arrived damaged or incorrect."
+          ],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 45 days == [2] 45 days"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "45 days=45 [duration_days]"
+            ],
+            "evidence_quantities": [
+              "[2] 45 days=45 [duration_days]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-c339304dd1-k03",
+          "claim": "Loyalty members pay a 15% restocking fee on opened electronics.",
+          "answer_span": [
+            181,
+            244
+          ],
+          "verdict": "contradicted",
+          "coverage": "complete",
+          "reason": "Span [2] explicitly states that the 15% restocking fee on opened electronics is waived for members of the loyalty program.",
+          "evidence": [
+            {
+              "block_id": "returns_policy-b028",
+              "char_start": 1410,
+              "char_end": 1576,
+              "quote": "A 15% restocking fee applies to opened electronics returned without a defect. The fee is waived for members of the loyalty program and for damaged or defective items.",
+              "section": "Returns Policy > 10. Restocking fees",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "contradicted",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 15% == [2] 15%"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "15%=15 [percent]"
+            ],
+            "evidence_quantities": [
+              "[2] 15%=15 [percent]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-c339304dd1-k04",
+          "claim": "Returns are free for loyalty members.",
+          "answer_span": [
+            245,
+            282
+          ],
+          "verdict": "insufficient",
+          "coverage": "complete",
+          "reason": "The evidence only mentions loyalty members in the context of waiving the 15% restocking fee for opened electronics in span [2]. It does not state that all returns or return shipping are free for loyalty members.",
+          "evidence": [
+            {
+              "block_id": "returns_policy-b028",
+              "char_start": 1410,
+              "char_end": 1576,
+              "quote": "A 15% restocking fee applies to opened electronics returned without a defect. The fee is waived for members of the loyalty program and for damaged or defective items.",
+              "section": "Returns Policy > 10. Restocking fees",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "insufficient",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "unknown",
+            "numeric_details": [],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [],
+            "evidence_quantities": [
+              "[2] 15%=15 [percent]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        }
+      ],
+      "skipped": [],
+      "claim_extraction": {
+        "batches": 1,
+        "returned": 0,
+        "dropped": 0,
+        "fallback": true,
+        "tokens_in": 0,
+        "tokens_out": 0
+      }
+    },
+    {
+      "index": 3,
+      "slug": "leave",
+      "title": "Leave policy — limits, carryover and exceptions",
+      "focus": "accrual supported, carryover cap contradiction, partial carryover (missing cap/approval), blackout exception omitted (partial)",
+      "doc_id": "leave_policy",
+      "doc_title": "LEAVE POLICY",
+      "doc_path": "data/docs/leave_policy.txt",
+      "answer_file": "data/answers/leave_demo.txt",
+      "answer": "Employees accrue 1.5 days of paid annual leave per month. Unused leave can be carried over without limit. Unused annual leave can be carried over. Annual leave may not be taken during the year-end blackout period.",
+      "claims": [
+        {
+          "claim_id": "a-6552849b18-k00",
+          "claim": "Employees accrue 1.5 days of paid annual leave per month.",
+          "answer_span": [
+            0,
+            57
+          ],
+          "verdict": "supported",
+          "coverage": "partial",
+          "reason": "Span [2] explicitly states that employees accrue 1.5 days of paid annual leave per month, though exceptions apply for part-time employees, employees on probation, and during unpaid leave.",
+          "evidence": [
+            {
+              "block_id": "leave_policy-b003",
+              "char_start": 59,
+              "char_end": 194,
+              "quote": "Employees accrue 1.5 days of paid annual leave per month. Unused leave carries over, up to a maximum of 10 days, with manager approval.",
+              "section": "LEAVE POLICY > ANNUAL LEAVE",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "leave_policy-b019",
+              "char_start": 1312,
+              "char_end": 1511,
+              "quote": "Part-time employees accrue annual leave on a pro-rata basis according to their contracted hours. Part-time employees are eligible for public holidays only on days they are normally scheduled to work.",
+              "section": "LEAVE POLICY > PART-TIME EMPLOYEES",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "leave_policy-b017",
+              "char_start": 1117,
+              "char_end": 1290,
+              "quote": "Employees in their first 90 days of employment accrue annual leave at half the standard rate. Probationary employees may not take annual leave unless approved by a director.",
+              "section": "LEAVE POLICY > PROBATION PERIOD",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "leave_policy-b021",
+              "char_start": 1526,
+              "char_end": 1678,
+              "quote": "Unpaid leave of more than 10 working days must be approved by a human resources manager. Unpaid leave suspends accrual of annual leave for its duration.",
+              "section": "LEAVE POLICY > UNPAID LEAVE",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [
+            "Part-time employees accrue annual leave on a pro-rata basis according to their contracted hours",
+            "Employees in their first 90 days of employment accrue annual leave at half the standard rate",
+            "Unpaid leave suspends accrual of annual leave for its duration",
+            "with manager approval"
+          ],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 1.5 days == [2] 1.5 days"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "1.5 days=1.5 [duration_days]"
+            ],
+            "evidence_quantities": [
+              "[2] 1.5 days=1.5 [duration_days]",
+              "[2] 10 days=10 [duration_days]",
+              "[6] 90 days=90 [duration_days]",
+              "[8] 10=10 [count]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-6552849b18-k01",
+          "claim": "Unused leave can be carried over without limit.",
+          "answer_span": [
+            58,
+            105
+          ],
+          "verdict": "contradicted",
+          "coverage": "complete",
+          "reason": "Span [2] explicitly limits the carryover of unused annual leave to a maximum of 10 days, contradicting the claim that it can be carried over without limit.",
+          "evidence": [
+            {
+              "block_id": "leave_policy-b003",
+              "char_start": 59,
+              "char_end": 194,
+              "quote": "Employees accrue 1.5 days of paid annual leave per month. Unused leave carries over, up to a maximum of 10 days, with manager approval.",
+              "section": "LEAVE POLICY > ANNUAL LEAVE",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "contradicted",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "unknown",
+            "numeric_details": [],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [],
+            "evidence_quantities": [
+              "[2] 1.5 days=1.5 [duration_days]",
+              "[2] 10 days=10 [duration_days]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-6552849b18-k02",
+          "claim": "Unused annual leave can be carried over.",
+          "answer_span": [
+            106,
+            146
+          ],
+          "verdict": "supported",
+          "coverage": "partial",
+          "reason": "Span [2] establishes that unused leave carries over, though it specifies conditions such as manager approval and a maximum of 10 days.",
+          "evidence": [
+            {
+              "block_id": "leave_policy-b003",
+              "char_start": 59,
+              "char_end": 194,
+              "quote": "Employees accrue 1.5 days of paid annual leave per month. Unused leave carries over, up to a maximum of 10 days, with manager approval.",
+              "section": "LEAVE POLICY > ANNUAL LEAVE",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [
+            "up to a maximum of 10 days",
+            "with manager approval"
+          ],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "unknown",
+            "numeric_details": [],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [],
+            "evidence_quantities": [
+              "[2] 1.5 days=1.5 [duration_days]",
+              "[2] 10 days=10 [duration_days]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-6552849b18-k03",
+          "claim": "Annual leave may not be taken during the year-end blackout period.",
+          "answer_span": [
+            147,
+            213
+          ],
+          "verdict": "supported",
+          "coverage": "partial",
+          "reason": "Span [2] states that annual leave may not be taken during the year-end blackout period from December 20 to January 3, but notes an exception for director-approved emergencies.",
+          "evidence": [
+            {
+              "block_id": "leave_policy-b029",
+              "char_start": 2242,
+              "char_end": 2385,
+              "quote": "Annual leave may not be taken during the year-end blackout period from December 20 to January 3, except for emergencies approved by a director.",
+              "section": "LEAVE POLICY > BLACKOUT PERIODS",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [
+            "except for emergencies approved by a director"
+          ],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "unknown",
+            "numeric_details": [],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [],
+            "evidence_quantities": [
+              "[2] 20=20 [count]",
+              "[2] 3=3 [count]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        }
+      ],
+      "skipped": [],
+      "claim_extraction": {
+        "batches": 1,
+        "returned": 0,
+        "dropped": 0,
+        "fallback": true,
+        "tokens_in": 0,
+        "tokens_out": 0
+      }
+    },
+    {
+      "index": 4,
+      "slug": "expense",
+      "title": "Expense policy — thresholds, exceptions and missing topics",
+      "focus": "concrete values under approval thresholds, conversion-fee exception, partial per diem, out-of-document benefit (insufficient)",
+      "doc_id": "expense_policy",
+      "doc_title": "Travel and Expense Policy",
+      "doc_path": "data/docs/expense_policy.md",
+      "answer_file": "data/answers/expense_demo.txt",
+      "answer": "An expense of 600 dollars requires approval by a director before it is incurred. An expense of 80 dollars does not require approval. A 3% conversion fee applies to foreign currency transactions charged to the corporate card. Employees receive a meal per diem of 70 dollars per day. Employees receive a 200-dollar annual wellness stipend.",
+      "claims": [
+        {
+          "claim_id": "a-7b46c8107c-k00",
+          "claim": "An expense of 600 dollars requires approval by a director before it is incurred.",
+          "answer_span": [
+            0,
+            80
+          ],
+          "verdict": "supported",
+          "coverage": "complete",
+          "reason": "Paragraph [2] establishes that expenses over 500 dollars require approval by a director before the expense is incurred, which applies to an expense of 600 dollars.",
+          "evidence": [
+            {
+              "block_id": "expense_policy-b005",
+              "char_start": 190,
+              "char_end": 416,
+              "quote": "Expenses up to 100 dollars do not require approval. Expenses over 100 dollars and up to 500 dollars require approval by a direct manager. Expenses over 500 dollars require approval by a director before the expense is incurred.",
+              "section": "Travel and Expense Policy > 2. Approval thresholds",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "unknown",
+            "numeric_details": [
+              "threshold: claim 600 dollars sits under an evidence bound (100 dollars, 100 dollars, 500 dollars); not a conflict"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "600 dollars=600 [currency_usd]"
+            ],
+            "evidence_quantities": [
+              "[2] 100 dollars=100 [currency_usd]",
+              "[2] 100 dollars=100 [currency_usd]",
+              "[2] 500 dollars=500 [currency_usd]",
+              "[2] 500 dollars=500 [currency_usd]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-7b46c8107c-k01",
+          "claim": "An expense of 80 dollars does not require approval.",
+          "answer_span": [
+            81,
+            132
+          ],
+          "verdict": "supported",
+          "coverage": "complete",
+          "reason": "Span [2] states that expenses up to 100 dollars do not require approval, which directly encompasses an expense of 80 dollars.",
+          "evidence": [
+            {
+              "block_id": "expense_policy-b005",
+              "char_start": 190,
+              "char_end": 416,
+              "quote": "Expenses up to 100 dollars do not require approval. Expenses over 100 dollars and up to 500 dollars require approval by a direct manager. Expenses over 500 dollars require approval by a director before the expense is incurred.",
+              "section": "Travel and Expense Policy > 2. Approval thresholds",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "unknown",
+            "numeric_details": [
+              "threshold: claim 80 dollars sits under an evidence bound (100 dollars, 100 dollars, 500 dollars); not a conflict"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "80 dollars=80 [currency_usd]"
+            ],
+            "evidence_quantities": [
+              "[2] 100 dollars=100 [currency_usd]",
+              "[2] 100 dollars=100 [currency_usd]",
+              "[2] 500 dollars=500 [currency_usd]",
+              "[2] 500 dollars=500 [currency_usd]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-7b46c8107c-k02",
+          "claim": "A 3% conversion fee applies to foreign currency transactions charged to the corporate card.",
+          "answer_span": [
+            133,
+            224
+          ],
+          "verdict": "contradicted",
+          "coverage": "complete",
+          "reason": "Span [2] explicitly states that the 3% conversion fee applies to foreign currency transactions 'except for expenses charged to the corporate card.'",
+          "evidence": [
+            {
+              "block_id": "expense_policy-b025",
+              "char_start": 2178,
+              "char_end": 2436,
+              "quote": "All expenses must be submitted in US dollars. Foreign currency expenses must be converted using the exchange rate on the date of the transaction. A 3% conversion fee applies to foreign currency transactions, except for expenses charged to the corporate card.",
+              "section": "Travel and Expense Policy > 12. Currency",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "contradicted",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 3% == [2] 3%"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "3%=3 [percent]"
+            ],
+            "evidence_quantities": [
+              "[2] 3%=3 [percent]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-7b46c8107c-k03",
+          "claim": "Employees receive a meal per diem of 70 dollars per day.",
+          "answer_span": [
+            225,
+            281
+          ],
+          "verdict": "supported",
+          "coverage": "partial",
+          "reason": "Span [2] confirms that employees receive a meal per diem of 70 dollars per day, but specifies an exception reducing it to 50 dollars when meals are provided or included in airfare.",
+          "evidence": [
+            {
+              "block_id": "expense_policy-b013",
+              "char_start": 1001,
+              "char_end": 1171,
+              "quote": "Employees receive a meal per diem of 70 dollars per day. The per diem is reduced to 50 dollars per day when a meal is provided at a conference or included in the airfare.",
+              "section": "Travel and Expense Policy > 6. Meals and per diem",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [
+            "The per diem is reduced to 50 dollars per day when a meal is provided at a conference or included in the airfare."
+          ],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 70 dollars == [2] 70 dollars"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "70 dollars=70 [currency_usd]"
+            ],
+            "evidence_quantities": [
+              "[2] 70 dollars=70 [currency_usd]",
+              "[2] 50 dollars=50 [currency_usd]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-7b46c8107c-k04",
+          "claim": "Employees receive a 200-dollar annual wellness stipend.",
+          "answer_span": [
+            282,
+            337
+          ],
+          "verdict": "insufficient",
+          "coverage": "complete",
+          "reason": "The provided evidence details travel, meals, mileage, lodging, and corporate card policies, but does not mention any wellness stipend.",
+          "evidence": [],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "insufficient",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "unknown",
+            "numeric_details": [],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "200=200 [count]"
+            ],
+            "evidence_quantities": [
+              "[1] 6=6 [count]",
+              "[2] 70 dollars=70 [currency_usd]",
+              "[2] 50 dollars=50 [currency_usd]",
+              "[3] 8=8 [count]",
+              "[4] 0.67 dollars=0.67 [currency_usd]",
+              "[4] 500 dollars=500 [currency_usd]",
+              "[5] 2=2 [count]",
+              "[6] 100 dollars=100 [currency_usd]",
+              "[6] 100 dollars=100 [currency_usd]",
+              "[6] 500 dollars=500 [currency_usd]",
+              "[6] 500 dollars=500 [currency_usd]",
+              "[7] 1=1 [count]",
+              "[9] 5=5 [count]",
+              "[10] 180 dollars=180 [currency_usd]",
+              "[10] 260 dollars=260 [currency_usd]",
+              "[11] 3=3 [count]",
+              "[12] 25 dollars=25 [currency_usd]",
+              "[12] 25 dollars=25 [currency_usd]",
+              "[14] 2.4=2.4 [count]",
+              "[15] 13=13 [count]",
+              "[17] 7=7 [count]",
+              "[18] 10 dollars=10 [currency_usd]",
+              "[19] 9=9 [count]",
+              "[20] 6 hours=0.25 [duration_days]",
+              "[20] 6 hours=0.25 [duration_days]",
+              "[20] 10 hours=0.4166666666666666666666666667 [duration_days]",
+              "[21] 4=4 [count]",
+              "[22] 3%=3 [percent]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        }
+      ],
+      "skipped": [],
+      "claim_extraction": {
+        "batches": 1,
+        "returned": 0,
+        "dropped": 0,
+        "fallback": true,
+        "tokens_in": 0,
+        "tokens_out": 0
+      }
+    },
+    {
+      "index": 5,
+      "slug": "retention",
+      "title": "Data retention — conflicting schedule, transitional rule, conditions",
+      "focus": "unresolved discrepancy => needs_review; date-scoped scope resolution; transitional payment rule; backup period; deletion request missing exception (partial)",
+      "doc_id": "data_retention_policy",
+      "doc_title": "Data Retention Policy",
+      "doc_path": "data/docs/data_retention_policy.md",
+      "answer_file": "data/answers/retention_demo.txt",
+      "answer": "Support tickets closed before 2025-01-01 are retained for 5 years. Support tickets closed after 2025-01-01 are retained for 3 years. Payment records created in 2023 are retained for 6 years. Backup copies are retained for 90 days. Customer deletion requests must be completed within 30 days.",
+      "claims": [
+        {
+          "claim_id": "a-e0fc19ffd0-k00",
+          "claim": "Support tickets closed before 2025-01-01 are retained for 5 years.",
+          "answer_span": [
+            0,
+            66
+          ],
+          "verdict": "needs_review",
+          "coverage": "complete",
+          "reason": "According to span [2], there is an explicit discrepancy between the draft schedule (5 years) and Section 2 (3 years), and the Data Governance Committee has not yet resolved which retention period applies to tickets closed before 2025-01-01.",
+          "evidence": [
+            {
+              "block_id": "data_retention_policy-b023",
+              "char_start": 1500,
+              "char_end": 1756,
+              "quote": "The draft retention schedule circulated in January 2026 listed support tickets as retained for 5 years, while the table in Section 2 lists 3 years. The Data Governance Committee has not yet resolved which period applies to tickets closed before 2025-01-01.",
+              "section": "Data Retention Policy > 8. Discrepancy notice",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "data_retention_policy-b007",
+              "char_start": 326,
+              "char_end": 369,
+              "quote": "| Support tickets | 3 years after closure |",
+              "section": "Data Retention Policy > 2. General retention schedule",
+              "kind": "table_row",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "needs_review",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 5 years == [2] 5 years"
+            ],
+            "date_state": "match",
+            "date_details": [
+              "match: 2025-01-01"
+            ],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "5 years=1825 [duration_days]"
+            ],
+            "evidence_quantities": [
+              "[2] 5 years=1825 [duration_days]",
+              "[2] 2=2 [count]",
+              "[2] 3 years=1095 [duration_days]",
+              "[6] 3 years=1095 [duration_days]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-e0fc19ffd0-k01",
+          "claim": "Support tickets closed after 2025-01-01 are retained for 3 years.",
+          "answer_span": [
+            67,
+            132
+          ],
+          "verdict": "supported",
+          "coverage": "complete",
+          "reason": "Section 2 specifies that support tickets are retained for 3 years after closure, and Section 8 limits the unresolved discrepancy specifically to tickets closed before 2025-01-01.",
+          "evidence": [
+            {
+              "block_id": "data_retention_policy-b023",
+              "char_start": 1500,
+              "char_end": 1756,
+              "quote": "The draft retention schedule circulated in January 2026 listed support tickets as retained for 5 years, while the table in Section 2 lists 3 years. The Data Governance Committee has not yet resolved which period applies to tickets closed before 2025-01-01.",
+              "section": "Data Retention Policy > 8. Discrepancy notice",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            },
+            {
+              "block_id": "data_retention_policy-b007",
+              "char_start": 326,
+              "char_end": 369,
+              "quote": "| Support tickets | 3 years after closure |",
+              "section": "Data Retention Policy > 2. General retention schedule",
+              "kind": "table_row",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 3 years == [2] 3 years"
+            ],
+            "date_state": "match",
+            "date_details": [
+              "match: 2025-01-01"
+            ],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "3 years=1095 [duration_days]"
+            ],
+            "evidence_quantities": [
+              "[2] 5 years=1825 [duration_days]",
+              "[2] 2=2 [count]",
+              "[2] 3 years=1095 [duration_days]",
+              "[6] 3 years=1095 [duration_days]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-e0fc19ffd0-k02",
+          "claim": "Payment records created in 2023 are retained for 6 years.",
+          "answer_span": [
+            133,
+            190
+          ],
+          "verdict": "supported",
+          "coverage": "complete",
+          "reason": "Span [2] establishes that under a transitional rule for records created before 2024-01-01, payment records are retained for 6 years, which directly applies to records created in 2023.",
+          "evidence": [
+            {
+              "block_id": "data_retention_policy-b021",
+              "char_start": 1299,
+              "char_end": 1472,
+              "quote": "Payment records are retained for 10 years to meet tax obligations. Under a transitional rule for records created before 2024-01-01, payment records are retained for 6 years.",
+              "section": "Data Retention Policy > 7. Payment records exception",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 6 years == [2] 6 years"
+            ],
+            "date_state": "match",
+            "date_details": [
+              "match: year 2023 within an evidence boundary"
+            ],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "6 years=2190 [duration_days]"
+            ],
+            "evidence_quantities": [
+              "[2] 10 years=3650 [duration_days]",
+              "[2] 6 years=2190 [duration_days]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-e0fc19ffd0-k03",
+          "claim": "Backup copies are retained for 90 days.",
+          "answer_span": [
+            191,
+            230
+          ],
+          "verdict": "supported",
+          "coverage": "partial",
+          "reason": "Span [2] directly states that backup copies are retained for 90 days, though it notes they are excluded from the deletion schedule and must be preserved if under legal hold.",
+          "evidence": [
+            {
+              "block_id": "data_retention_policy-b015",
+              "char_start": 737,
+              "char_end": 883,
+              "quote": "Backup copies are retained for 90 days and are excluded from the deletion schedule. Backups containing records under legal hold must be preserved.",
+              "section": "Data Retention Policy > 4. Backups",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [
+            "Backups containing records under legal hold must be preserved."
+          ],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 90 days == [2] 90 days"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "90 days=90 [duration_days]"
+            ],
+            "evidence_quantities": [
+              "[2] 90 days=90 [duration_days]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        },
+        {
+          "claim_id": "a-e0fc19ffd0-k04",
+          "claim": "Customer deletion requests must be completed within 30 days.",
+          "answer_span": [
+            231,
+            291
+          ],
+          "verdict": "supported",
+          "coverage": "partial",
+          "reason": "Span [2] states that customer deletion requests must be completed within 30 days, but specifies exceptions where a legal hold or statutory retention obligation applies.",
+          "evidence": [
+            {
+              "block_id": "data_retention_policy-b017",
+              "char_start": 910,
+              "char_end": 1095,
+              "quote": "Customer deletion requests must be completed within 30 days, except where a legal hold or a statutory retention obligation applies. Deletion requests are logged in the privacy register.",
+              "section": "Data Retention Policy > 5. Deletion requests",
+              "kind": "paragraph",
+              "annotation": "chunk"
+            }
+          ],
+          "missing_conditions": [
+            "except where a legal hold or a statutory retention obligation applies"
+          ],
+          "overridden": false,
+          "override_reason": "",
+          "raw_label": "supported",
+          "unparsed": false,
+          "signals": {
+            "numeric_state": "match",
+            "numeric_details": [
+              "match: 30 days == [2] 30 days"
+            ],
+            "date_state": "unknown",
+            "date_details": [],
+            "polarity_uncertain": false,
+            "polarity_detail": "",
+            "absolute_unscoped": false,
+            "absolute_detail": "",
+            "claim_quantities": [
+              "30 days=30 [duration_days]"
+            ],
+            "evidence_quantities": [
+              "[2] 30 days=30 [duration_days]"
+            ]
+          },
+          "model": "gemini-3.8-flash",
+          "tokens_in": 0,
+          "tokens_out": 0,
+          "cost_usd": 0.0
+        }
+      ],
+      "skipped": [],
+      "claim_extraction": {
+        "batches": 1,
+        "returned": 0,
+        "dropped": 0,
+        "fallback": true,
+        "tokens_in": 0,
+        "tokens_out": 0
+      }
+    }
+  ],
+  "summary": {
+    "scenarios": 5,
+    "claims": 23,
+    "labels": {
+      "supported": 14,
+      "contradicted": 5,
+      "insufficient": 2,
+      "needs_review": 2
+    },
+    "partial": 8,
+    "overridden": 0,
+    "unparsed": 0,
+    "cost_usd": 0.0
+  }
+}

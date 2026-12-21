@@ -1,0 +1,73 @@
+# policycheck configuration
+#
+# API keys live in <project_root>/.env as NAME=value and are referenced by
+# `api_key_env`. Never put a literal key in this file.
+
+llm:
+  backends:
+    gemini:
+      base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+      api_key_env: GEMINI_API_KEY
+  roles:
+    # gemini-3.8-flash supports thinking levels low/medium/high (NOT minimal).
+    # max_tokens counts thinking tokens; never set it tightly (empty JSON risk).
+    metadata:
+      backend: gemini
+      model: gemini-3.8-flash
+      reasoning_effort: low
+      max_tokens: 4096
+      temperature: 0.0
+    claims:
+      backend: gemini
+      model: gemini-3.8-flash
+      reasoning_effort: low
+      max_tokens: 4096
+      temperature: 0.0
+    judge:
+      backend: gemini
+      model: gemini-3.8-flash
+      reasoning_effort: low
+      max_tokens: 2048
+      temperature: 0.0
+
+embeddings:
+  model: BAAI/bge-small-en-v1.5
+  pooling: cls
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  batch_size: 32
+  max_length: 512
+
+rerank:
+  enabled: true
+  model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  batch_size: 32
+  max_length: 512
+
+retrieval:
+  bm25_k: 50
+  dense_k: 50
+  rrf_k: 60
+  top_n: 8
+  context_blocks: 1
+  counterevidence: true
+  chunk_max_tokens: 350
+
+paths:
+  db: data/policy.db
+  docs_dir: data/docs
+  answers_dir: data/answers
+  reports_dir: reports
+  cache_dir: .cache
+
+eval:
+  concurrency: 4
+
+# USD per 1M tokens. gemini-3.8-flash promotional pricing ends 2026-12-31;
+# after that the `_after` rates apply.
+pricing:
+  gemini-3.8-flash:
+    input: 0.75
+    output: 3.75
+    input_after: 1.50
+    output_after: 7.50
+    switch_date: "2027-01-01"

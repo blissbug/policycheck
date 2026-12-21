@@ -1,0 +1,1 @@
+Support tickets closed before 2025-01-01 are retained for 5 years. Support tickets closed after 2025-01-01 are retained for 3 years. Payment records created in 2023 are retained for 6 years. Backup copies are retained for 90 days. Customer deletion requests must be completed within 30 days.

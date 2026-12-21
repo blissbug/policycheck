@@ -1,0 +1,16 @@
+.env
+.venv/
+.cache/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.pytest_tmp/
+data/policy.db
+data/policy.db-wal
+data/policy.db-shm
+reports/*
+!reports/demo_snapshot.json
+build/
+dist/
+*.log
