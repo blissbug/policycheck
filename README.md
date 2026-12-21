@@ -107,14 +107,36 @@ evidence recall, verdict accuracy and false-supported rate, plus oracle and
 full-document-context ablations. Judge evaluation uses the gold claim text;
 claim-extraction precision and recall are reported separately.
 
-**Evaluation status:** `reports/eval_report.json` and `.md` are an incomplete
-historical run, not a valid full comparison of the current code. The Gemini
-account hit its spending cap and then depleted credits; hybrid and
-full-context have many failed calls. BM25 and hybrid+rerank completed judging
-before the later deterministic-check changes, so their numbers are also
-stale. Re-run the full evaluation after funding the account; the stability
-run has not yet been completed. Avoid interpreting failed calls as model
-accuracy. Evaluation incurs API costs.
+### Results
+
+Run on 2026-12-21 with Gemini `gemini-3.8-flash`, on 47 cases and 101 gold
+claims. Claim extraction matched **101/101** gold claims (recall **1.000**,
+precision **0.981**, 103 predicted claims). Verdict evaluation judges the gold
+claim text, not the extracted claims, so it is not end-to-end accuracy.
+
+| Configuration | Evidence R@3 | R@5 | R@8 | Citation recall | Verdict accuracy | Macro F1 | False supported | Failed calls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| BM25 | 0.969 | 0.969 | 0.980 | 0.995 | 1.000 | 1.000 | 0/39 | 0 |
+| Dense | 0.944 | 0.954 | 0.975 | 0.990 | 1.000 | 1.000 | 0/39 | 0 |
+| Hybrid | 0.969 | 0.969 | 0.969 | 0.995 | 1.000 | 1.000 | 0/39 | 0 |
+| Hybrid + rerank | 0.944 | 0.964 | 1.000 | 0.995 | 0.990 | 0.994 | 0/39 | 0 |
+| Oracle evidence | — | — | — | 0.995 | 1.000 | 1.000 | 0/39 | 0 |
+| Full-document context | — | — | — | 0.949 | 0.950* | 0.849* | 0/39* | **5** |
+
+\* Full-context calls hit HTTP 429 spending-cap limits. Failed calls are
+reported as `needs_review` and counted in these metrics; this row is **not a
+valid model-quality comparison**. Its false-supported count is also incomplete
+because failed calls could not produce a supported verdict.
+
+Evidence recall measures the fraction of gold evidence blocks present in
+ranked chunks; citation recall measures gold evidence blocks actually cited.
+False-supported is the number of non-supported gold claims labeled
+supported. Coverage match rates across all claims were 0.822–0.871 across the
+complete configurations. The reranked run incorrectly marked one supported
+personal-card claim as contradicted. This small, hand-written dataset is not
+proof of general performance. The run reused cached successful responses;
+reported per-run cost excludes previous cached calls. Evaluation incurs API
+costs and failed calls should not be interpreted as policy judgments.
 
 ## How it works
 
